@@ -4,12 +4,15 @@
   "version": "1.0.0",
   "description": "把任意文字一键生成可视化卡片（杂志 / 小红书 / 莫兰迪 / 极简 / 手帐），浏览器内出图，支持下载。",
   "action": {
-    "default_title": "pretty-card · 点开生成卡片"
+    "default_title": "pretty-card · 点开侧边栏生成卡片"
+  },
+  "side_panel": {
+    "default_path": "index.html"
   },
   "background": {
     "service_worker": "background.js"
   },
-  "permissions": ["storage"],
+  "permissions": ["storage", "sidePanel"],
   "host_permissions": ["https://api.anthropic.com/*"],
   "icons": {
     "16": "icons/icon16.png",

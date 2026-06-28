@@ -1,4 +1,4 @@
-// Open the full-page tool in a new tab when the toolbar icon is clicked.
-chrome.action.onClicked.addListener(() => {
-  chrome.tabs.create({ url: chrome.runtime.getURL("index.html") });
-});
+// Clicking the toolbar icon opens the side panel (右边栏).
+chrome.sidePanel
+  .setPanelBehavior({ openPanelOnActionClick: true })
+  .catch((e) => console.warn("setPanelBehavior failed:", e));
