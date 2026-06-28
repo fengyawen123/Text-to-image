@@ -9,28 +9,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Baloo+2:wght@600;800&family=ZCOOL+KuaiLe&family=Playfair+Display:ital,wght@0,700;0,900;1,900&family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#f6f3ec;          /* page bg, clean warm off-white */
+    --paper:#eef5ea;          /* page bg, fresh light green */
     --surface:#ffffff;        /* cards */
-    --surface-2:#f4f0e8;      /* inputs / chips */
-    --ink:#2b2620;            /* near-black, strong contrast */
-    --ink-2:#534b40;          /* secondary, still readable */
-    --sub:#6e6557;            /* muted but legible */
-    --faint:#94897a;          /* hints only */
-    --line:#e4ddcf;
-    --accent:#c4622e;         /* deep terracotta — strong contrast */
-    --accent-press:#a9501f;
-    --accent-soft:#f3e0d2;
-    --ring:rgba(196,98,46,.30);
-    --rose:#d56f74;
+    --surface-2:#eef4ea;      /* inputs / chips */
+    --ink:#26312a;            /* near-black green-gray, strong contrast */
+    --ink-2:#4b5a4c;          /* secondary, readable */
+    --sub:#69786a;            /* muted but legible */
+    --faint:#96a595;          /* hints only */
+    --line:#dce8d6;
+    --accent:#4e9d5d;         /* fresh green */
+    --accent-hover:#449154;
+    --accent-press:#3a8049;
+    --accent-soft:#dcecdc;
+    --ring:rgba(78,157,93,.32);
+    --leaf:#6fb27a;
     --radius:16px;
-    --shadow:0 4px 16px rgba(90,70,45,.07);
+    --shadow:0 4px 16px rgba(60,95,60,.08);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{background:var(--paper);color:var(--ink);
     font-family:"Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   body{padding:18px 14px 22px;min-height:100vh}
 
-  /* keyboard focus visibility everywhere */
   :focus-visible{outline:3px solid var(--ring);outline-offset:2px;border-radius:8px}
 
   /* ---------- header ---------- */
@@ -60,7 +60,7 @@
   .thumb:hover{transform:translateY(-2px);border-color:var(--accent-soft)}
   .thumb.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
   .thumb.active::after{content:"✓";position:absolute;top:-8px;right:-8px;width:21px;height:21px;border-radius:50%;
-    background:var(--accent);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+    background:var(--accent);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.18)}
   .preview{height:62px;border-radius:8px;overflow:hidden;padding:8px;display:flex;flex-direction:column;gap:4px}
   .preview .bar{height:6px;width:28px;border-radius:3px}
   .preview .h{font-size:12px;font-weight:800;line-height:1}
@@ -76,14 +76,14 @@
   .pill{flex:1;min-width:34px;text-align:center;padding:10px 4px;border-radius:10px;background:var(--surface-2);
     border:1.5px solid var(--line);color:var(--ink-2);font-size:14px;font-weight:700;cursor:pointer;transition:all .14s;user-select:none}
   .pill:hover{border-color:var(--accent);color:var(--ink)}
-  .pill.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 8px rgba(196,98,46,.3)}
+  .pill.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 8px rgba(78,157,93,.32)}
 
   /* generate */
   .gen-btn{width:100%;padding:16px;border:none;border-radius:14px;cursor:pointer;background:var(--accent);color:#fff;
-    font-size:17px;font-weight:800;font-family:inherit;letter-spacing:.5px;box-shadow:0 6px 16px rgba(196,98,46,.38);
+    font-size:17px;font-weight:800;font-family:inherit;letter-spacing:.5px;box-shadow:0 6px 16px rgba(78,157,93,.36);
     transition:transform .1s,box-shadow .18s,background .18s;display:flex;align-items:center;justify-content:center;gap:8px}
-  .gen-btn:hover{background:#b65827;box-shadow:0 9px 20px rgba(196,98,46,.46)}
-  .gen-btn:active{transform:scale(.97);background:var(--accent-press);box-shadow:0 4px 10px rgba(196,98,46,.4)}
+  .gen-btn:hover{background:var(--accent-hover);box-shadow:0 9px 20px rgba(78,157,93,.44)}
+  .gen-btn:active{transform:scale(.97);background:var(--accent-press);box-shadow:0 4px 10px rgba(78,157,93,.4)}
   .gen-btn[disabled]{opacity:.55;cursor:not-allowed}
   .sum{text-align:center;font-size:13px;color:var(--ink-2);margin-top:11px}
   .sum b{color:var(--accent);font-weight:800}
@@ -111,21 +111,21 @@
   .shot{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:9px;width:100%;
     opacity:0;transform:translateX(36px);animation:slideIn .42s cubic-bezier(.2,.8,.3,1) forwards}
   @keyframes slideIn{to{opacity:1;transform:translateX(0)}}
-  .shot img{width:100%;border-radius:8px;display:block;box-shadow:0 4px 14px rgba(90,70,45,.18)}
+  .shot img{width:100%;border-radius:8px;display:block;box-shadow:0 4px 14px rgba(60,95,60,.18)}
   .shot .dl{margin-top:9px;display:block;text-align:center;text-decoration:none;background:var(--accent);color:#fff;
     font-size:13px;font-weight:700;padding:10px;border-radius:10px;transition:background .15s}
-  .shot .dl:hover{background:#b65827}
-  .err{color:#b1442f;font-size:13.5px;line-height:1.6;font-weight:500}
+  .shot .dl:hover{background:var(--accent-hover)}
+  .err{color:#c0392b;font-size:13.5px;line-height:1.6;font-weight:500}
 
   .foot{text-align:center;font-family:"Caveat",cursive;font-size:16px;color:var(--faint);margin-top:14px}
-  .foot .heart{color:var(--rose)}
+  .foot .leaf{color:var(--leaf)}
 </style>
 </head>
 <body>
 
   <div class="hero">
-    <h1>pretty <b>card</b> ✿</h1>
-    <p>粘贴一段文字，挑个风格，一键生成卡片图。</p>
+    <h1>pretty <b>card</b> 🌿</h1>
+    <p>粘贴一段文字，挑个风格，一键生成小清新卡片图。</p>
   </div>
 
   <div class="sec">
@@ -160,7 +160,7 @@
   </div>
 
   <div class="sec">
-    <button class="gen-btn" id="gen">✿ 生成卡片</button>
+    <button class="gen-btn" id="gen">🌿 生成卡片</button>
     <div class="sum" id="sum"></div>
     <details class="adv">
       <summary>⚙ 高级 · 接入 Claude（可选）</summary>
@@ -175,13 +175,13 @@
     <div class="lbl"><span class="num">5</span> 成品 · 预览下载</div>
     <div class="result-body" id="result">
       <div class="placeholder">
-        <div class="big">🎀</div>
+        <div class="big">🌱</div>
         <div>还没有卡片<br>写好上面的内容，点「生成」吧。</div>
       </div>
     </div>
   </div>
 
-  <div class="foot">made with <span class="heart">♥</span> pretty-card</div>
+  <div class="foot">made with <span class="leaf">🌿</span> pretty-card</div>
 
   <script src="lib/modern-screenshot.js"></script>
   <script src="app.js"></script>
