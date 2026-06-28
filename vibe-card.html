@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #ece7de;
+    --orange: #e8682a;
+    --ink: #2a2520;
+    --ink-soft: #5c5448;
+    --line: #cfc6b8;
+  }
+
+  html, body {
+    width: 1080px;
+    height: 1350px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .card {
+    width: 1080px;
+    height: 1350px;
+    padding: 86px 88px 72px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* subtle paper grain */
+  .card::after {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(232,104,42,.05), transparent 38%),
+      radial-gradient(circle at 88% 92%, rgba(232,104,42,.04), transparent 42%);
+    pointer-events: none;
+  }
+
+  /* ---------- TOP BAR ---------- */
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 26px;
+    border-bottom: 2px solid var(--ink);
+    z-index: 2;
+  }
+  .top .no {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 34px;
+    color: var(--orange);
+    letter-spacing: .5px;
+  }
+  .top .course {
+    font-size: 22px;
+    letter-spacing: 6px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+
+  /* ---------- TITLE ---------- */
+  .title-block {
+    margin-top: 70px;
+    z-index: 2;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--orange);
+    color: #fff;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 7px;
+    padding: 9px 20px 8px;
+    border-radius: 3px;
+    margin-bottom: 34px;
+  }
+  h1 {
+    font-family: "Noto Serif SC", "Playfair Display", serif;
+    font-weight: 900;
+    font-size: 96px;
+    line-height: 1.08;
+    letter-spacing: 1px;
+    color: var(--ink);
+  }
+  h1 .en {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-weight: 900;
+    color: var(--orange);
+  }
+  .subtitle {
+    margin-top: 30px;
+    font-size: 31px;
+    font-weight: 300;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 760px;
+  }
+  .subtitle b { font-weight: 500; color: var(--ink); }
+
+  /* ---------- POINTS ---------- */
+  .points {
+    margin-top: 78px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    z-index: 2;
+  }
+  .point {
+    display: flex;
+    align-items: flex-start;
+    gap: 34px;
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+  }
+  .point:last-child { border-bottom: 1px solid var(--line); }
+  .point .idx {
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    font-size: 58px;
+    line-height: 1;
+    color: var(--orange);
+    min-width: 92px;
+  }
+  .point .body { padding-top: 4px; }
+  .point .pt-title {
+    font-family: "Noto Serif SC", serif;
+    font-weight: 700;
+    font-size: 39px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    letter-spacing: .5px;
+  }
+  .point .pt-desc {
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- FOOTER ---------- */
+  .footer {
+    margin-top: auto;
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid var(--ink);
+    z-index: 2;
+  }
+  .footer .brand {
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    font-size: 27px;
+    letter-spacing: 1px;
+    color: var(--ink);
+  }
+  .footer .brand span { color: var(--orange); }
+  .footer .meta {
+    font-size: 21px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <div class="no">No. 01</div>
+      <div class="course">AI 编程入门 · 第一课</div>
+    </div>
+
+    <div class="title-block">
+      <div class="tag">CONCEPT</div>
+      <h1>什么是<br><span class="en">Vibe&nbsp;Coding</span></h1>
+      <div class="subtitle">用感觉编程 —— <b>把想法说出来，让 AI 写代码。</b><br>你负责品味与判断，机器负责实现。</div>
+    </div>
+
+    <div class="points">
+      <div class="point">
+        <div class="idx">01</div>
+        <div class="body">
+          <div class="pt-title">从「写代码」到「描述意图」</div>
+          <div class="pt-desc">不再逐行敲语法，而是用自然语言说清你想要什么，AI 把它翻译成可运行的程序。</div>
+        </div>
+      </div>
+      <div class="point">
+        <div class="idx">02</div>
+        <div class="body">
+          <div class="pt-title">跟着感觉快速迭代</div>
+          <div class="pt-desc">看效果、提反馈、再调整 —— 在对话中不断逼近你心里那个「对的感觉」。</div>
+        </div>
+      </div>
+      <div class="point">
+        <div class="idx">03</div>
+        <div class="body">
+          <div class="pt-title">品味比语法更重要</div>
+          <div class="pt-desc">真正稀缺的不是会写代码，而是知道做什么、判断好坏、把关方向的能力。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="brand">Vibe<span>·</span>Coding 课</div>
+      <div class="meta">读懂 AI 时代的新手艺</div>
+    </div>
+  </div>
+</body>
+</html>

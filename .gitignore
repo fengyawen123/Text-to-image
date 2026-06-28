@@ -1,0 +1,9 @@
+# Python virtualenv + headless browser (large, machine-specific — recreate via pretty-card setup)
+.venv-shot/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store

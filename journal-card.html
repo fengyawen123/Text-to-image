@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg:       #f7f0e1;   /* warm cream paper */
+    --ink:      #4a4138;
+    --ink-soft: #8a7e6f;
+    --terra:    #d98c5f;   /* terracotta */
+    --sage:     #9caf88;   /* sage green  */
+    --blue:     #88a7b5;   /* dusty blue  */
+    --rose:     #d9928f;   /* dusty rose  */
+    --hand: "Caveat", cursive;
+    --serif: "Noto Serif SC", serif;
+    --sans: "Noto Sans SC", sans-serif;
+  }
+  html, body { width: 1080px; height: 1350px; }
+  body {
+    background:
+      radial-gradient(circle, #d8cdb4 1.6px, transparent 1.8px) 0 0 / 34px 34px,
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  .card { width: 1080px; height: 1350px; padding: 74px 76px; position: relative; overflow: hidden; }
+
+  /* paper sheet */
+  .sheet {
+    position: relative; height: 100%;
+    background: #fffdf7;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(74,65,56,.13), 0 2px 0 rgba(74,65,56,.04);
+    padding: 70px 64px 56px;
+    display: flex; flex-direction: column;
+  }
+  /* faint ruled lines on the sheet */
+  .sheet::before {
+    content:""; position:absolute; inset:0; border-radius:10px; pointer-events:none;
+    background: repeating-linear-gradient(transparent 0 53px, rgba(136,167,181,.10) 53px 54px);
+    margin: 150px 0 90px;
+  }
+
+  /* washi tapes */
+  .washi { position: absolute; width: 230px; height: 56px; opacity: .9;
+    box-shadow: 0 4px 10px rgba(74,65,56,.12); }
+  .washi.t1 { top: 36px; left: 60px; transform: rotate(-7deg);
+    background: repeating-linear-gradient(45deg, var(--terra) 0 12px, #e7a87f 12px 24px); opacity:.85; }
+  .washi.t2 { top: 44px; right: 56px; transform: rotate(6deg); width: 200px;
+    background: repeating-linear-gradient(90deg, var(--sage) 0 16px, #b7c7a4 16px 28px); opacity:.8; }
+  .washi.t3 { bottom: 30px; right: 110px; transform: rotate(-5deg); width: 180px; height: 48px;
+    background: repeating-linear-gradient(45deg, var(--blue) 0 12px, #a9c2cd 12px 24px); opacity:.78; }
+
+  /* header: date + weather */
+  .head { display: flex; justify-content: space-between; align-items: flex-end; z-index: 2; }
+  .date .d-big { font-family: var(--hand); font-size: 74px; font-weight: 700; color: var(--terra); line-height: .9; }
+  .date .d-sub { font-family: var(--sans); font-size: 24px; letter-spacing: 4px; color: var(--ink-soft); margin-top: 6px; }
+  .weather { font-family: var(--hand); font-size: 40px; color: var(--blue); text-align: right; }
+  .weather small { display:block; font-family: var(--sans); font-size: 20px; letter-spacing:3px; color: var(--ink-soft); }
+
+  /* title */
+  .title { margin-top: 40px; z-index: 2; }
+  .title .stamp { display:inline-block; font-family: var(--sans); font-size: 19px; letter-spacing: 6px;
+    color:#fff; background: var(--sage); padding: 7px 16px; border-radius: 4px; transform: rotate(-2deg); }
+  .title h1 { font-family: var(--serif); font-weight: 900; font-size: 80px; color: var(--ink); margin-top: 18px; letter-spacing: 2px; }
+  .title .en { font-family: var(--hand); font-size: 46px; font-weight: 600; color: var(--terra); margin-top: 2px; }
+
+  /* checklist */
+  .list { margin-top: 38px; z-index: 2; display:flex; flex-direction: column; gap: 26px; }
+  .item { display:flex; align-items:center; gap: 22px; font-size: 31px; color: var(--ink); }
+  .box { width: 34px; height: 34px; border: 3px solid var(--ink-soft); border-radius: 8px; flex: none; position: relative; }
+  .item.done .box { background: var(--sage); border-color: var(--sage); }
+  .item.done .box::after { content:"✓"; position:absolute; inset:-4px 0 0 0; color:#fff; font-size:30px; text-align:center; font-weight:700; }
+  .item.done .txt { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--terra); }
+  .item .tag { font-family: var(--hand); font-size: 30px; color: var(--rose); margin-left: auto; }
+
+  /* mood row */
+  .mood { margin-top: 40px; display:flex; align-items:center; gap: 18px; z-index:2; }
+  .mood .lbl { font-family: var(--hand); font-size: 36px; color: var(--blue); margin-right: 8px; }
+  .dot { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--terra); }
+  .dot.fill { background: var(--terra); }
+
+  /* note box */
+  .note { margin-top: auto; z-index: 2; border: 2.5px dashed var(--blue); border-radius: 14px;
+    padding: 26px 30px; background: rgba(136,167,181,.07); position: relative; }
+  .note .pin { position:absolute; top:-16px; left: 40px; font-family: var(--hand); font-size: 28px;
+    background: var(--rose); color:#fff; padding: 4px 16px; border-radius: 20px; transform: rotate(-3deg); }
+  .note p { font-family: var(--serif); font-size: 30px; line-height: 1.5; color: var(--ink); font-weight: 600; }
+  .note .by { font-family: var(--hand); font-size: 28px; color: var(--ink-soft); text-align: right; margin-top: 8px; }
+
+  /* footer brand */
+  .foot { margin-top: 26px; display:flex; justify-content: space-between; align-items:center; z-index:2; }
+  .foot .brand { font-family: var(--hand); font-size: 34px; color: var(--terra); }
+  .foot .doodle { font-size: 26px; color: var(--sage); letter-spacing: 8px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <span class="washi t1"></span>
+    <span class="washi t2"></span>
+    <span class="washi t3"></span>
+    <div class="sheet">
+
+      <div class="head">
+        <div class="date">
+          <div class="d-big">June 28</div>
+          <div class="d-sub">2026 · 周日 · 夏</div>
+        </div>
+        <div class="weather">☀️ 晴<small>28°C 微风</small></div>
+      </div>
+
+      <div class="title">
+        <span class="stamp">TODAY'S PLAN</span>
+        <h1>今日手帐</h1>
+        <div class="en">slow living, little joys ~</div>
+      </div>
+
+      <div class="list">
+        <div class="item done"><span class="box"></span><span class="txt">早起喝一杯温水</span><span class="tag">done ♡</span></div>
+        <div class="item done"><span class="box"></span><span class="txt">读 20 页《设计中的设计》</span><span class="tag">done ♡</span></div>
+        <div class="item"><span class="box"></span><span class="txt">写今天的三行复盘</span><span class="tag">now ✶</span></div>
+        <div class="item"><span class="box"></span><span class="txt">傍晚散步看日落</span><span class="tag">soon ☼</span></div>
+      </div>
+
+      <div class="mood">
+        <span class="lbl">mood</span>
+        <span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot"></span>
+      </div>
+
+      <div class="note">
+        <span class="pin">note ✎</span>
+        <p>把想做的事写下来，就已经完成了一半。<br>慢慢来，比较快。</p>
+        <div class="by">— 写于一个有阳光的午后</div>
+      </div>
+
+      <div class="foot">
+        <span class="brand">my little journal</span>
+        <span class="doodle">✦ ✿ ✦</span>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

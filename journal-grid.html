@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!-- pretty-card · JOURNAL (手帐) template — now THEMEABLE.
+     Switch look by setting the <body> class:
+       (none)        → cream   奶油原味（暖米色 + 和纸胶带，默认）
+       theme-cute    → 可爱     粉嫩奶呼呼，圆角 + 爱心打勾 + 站酷快乐体
+       theme-grid    → 格子     清新薄荷格纸，干净文具风
+       theme-kraft   → 牛皮纸   复古牛皮纸 + 印章质感
+     Content model: checklist + mood dots + note quote. Fill the text below;
+     add/remove .item rows and .dot circles freely. Default size 1080×1350. -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Baloo+2:wght@600;800&family=ZCOOL+KuaiLe&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ===== default theme: cream 奶油原味 ===== */
+  :root{
+    --paper: radial-gradient(circle, #d8cdb4 1.6px, transparent 1.8px) 0 0 / 34px 34px, #f7f0e1;
+    --sheet: #fffdf7;  --sheet-r: 10px;
+    --ink: #4a4138;    --ink-soft: #8a7e6f;
+    --terra: #d98c5f;  --sage: #9caf88;  --blue: #88a7b5;  --rose: #d9928f;
+    --hand: "Caveat", cursive;
+    --display: "Noto Serif SC", serif;
+    --sans: "Noto Sans SC", sans-serif;
+  }
+
+  /* ===== theme: cute 可爱（奶呼呼）===== */
+  body.theme-cute{
+    --paper: radial-gradient(circle, #ffd1e1 2px, transparent 2.3px) 0 0 / 30px 30px, #ffe9f1;
+    --sheet: #fffafc;  --sheet-r: 28px;
+    --ink: #6b4a57;    --ink-soft: #bb8aa6;
+    --terra: #ff8fb1;  --sage: #8fdcc2;  --blue: #a9c7ff;  --rose: #ff6f9c;
+    --display: "ZCOOL KuaiLe", "Baloo 2", cursive;
+  }
+  body.theme-cute .box{ border-radius:50%; }
+  body.theme-cute .item.done .box::after{ content:"♥"; font-size:21px; inset:-2px 0 0 0; }
+  body.theme-cute .stamp{ border-radius:22px; }
+  body.theme-cute .note{ border-style:solid; border-width:3px; }
+  body.theme-cute .sheet{ box-shadow:0 24px 60px rgba(214,120,150,.22); }
+
+  /* ===== theme: mint-grid 格子（清新）===== */
+  body.theme-grid{
+    --paper: repeating-linear-gradient(#dcefe4 0 1px, transparent 1px 28px),
+             repeating-linear-gradient(90deg, #dcefe4 0 1px, transparent 1px 28px), #eef8f2;
+    --sheet: #ffffff;  --sheet-r: 14px;
+    --ink: #33514a;    --ink-soft: #7c978f;
+    --terra: #3fb593;  --sage: #7fc7a6;  --blue: #6fb0c5;  --rose: #e58fa2;
+  }
+  body.theme-grid .stamp{ border-radius:3px; }
+
+  /* ===== theme: kraft 牛皮纸（复古）===== */
+  body.theme-kraft{
+    --paper: linear-gradient(135deg, #d3bd95, #c4a877);
+    --sheet: #e7d9bd;  --sheet-r: 6px;
+    --ink: #46371f;    --ink-soft: #8a7550;
+    --terra: #bd5e2c;  --sage: #7c8a55;  --blue: #6f8a8f;  --rose: #a96a52;
+    --display: "Noto Serif SC", serif;
+  }
+  body.theme-kraft .sheet{ box-shadow:0 18px 44px rgba(60,45,20,.32); }
+  body.theme-kraft .stamp{ background:transparent; color:var(--terra);
+    border:2.5px solid var(--terra); transform:rotate(-3deg); }
+
+  /* ---------- shared layout (driven by the vars above) ---------- */
+  html, body { width: 1080px; height: 1350px; }     /* SIZE: change for square/landscape */
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .card { width: 1080px; height: 1350px; padding: 74px 76px; position: relative; overflow: hidden; }
+
+  .sheet { position: relative; height: 100%; background: var(--sheet); border-radius: var(--sheet-r);
+    box-shadow: 0 24px 60px rgba(74,65,56,.13); padding: 64px 60px 50px; display: flex; flex-direction: column; }
+  .sheet::before { content:""; position:absolute; inset:0; border-radius: var(--sheet-r); pointer-events:none;
+    background: repeating-linear-gradient(transparent 0 53px, rgba(120,120,120,.08) 53px 54px); margin: 140px 0 84px; }
+
+  .washi { position: absolute; width: 230px; height: 56px; opacity: .9; box-shadow: 0 4px 10px rgba(74,65,56,.12); }
+  .t1 { top: 36px; left: 60px; transform: rotate(-7deg); background: repeating-linear-gradient(45deg, var(--terra) 0 12px, color-mix(in srgb, var(--terra) 55%, #fff) 12px 24px); opacity:.85; }
+  .t2 { top: 44px; right: 56px; transform: rotate(6deg); width: 200px; background: repeating-linear-gradient(90deg, var(--sage) 0 16px, color-mix(in srgb, var(--sage) 55%, #fff) 16px 28px); opacity:.8; }
+  .t3 { bottom: 30px; right: 110px; transform: rotate(-5deg); width: 180px; height: 48px; background: repeating-linear-gradient(45deg, var(--blue) 0 12px, color-mix(in srgb, var(--blue) 55%, #fff) 12px 24px); opacity:.78; }
+
+  .head { display: flex; justify-content: space-between; align-items: flex-end; }
+  .d-big { font-family: var(--hand); font-size: 70px; font-weight: 700; color: var(--terra); line-height: .9; }
+  .d-sub { font-size: 23px; letter-spacing: 4px; color: var(--ink-soft); margin-top: 6px; }
+  .weather { font-family: var(--hand); font-size: 38px; color: var(--blue); text-align: right; }
+  .weather small { display:block; font-size: 19px; letter-spacing:3px; color: var(--ink-soft); }
+
+  .title { margin-top: 34px; }
+  .stamp { display:inline-block; font-size: 18px; letter-spacing: 6px; color:#fff; background: var(--sage);
+    padding: 7px 16px; border-radius: 4px; transform: rotate(-2deg); }
+  .title h1 { font-family: var(--display); font-weight: 900; font-size: 76px; color: var(--ink); margin-top: 16px; letter-spacing: 1px; }
+  .title .en { font-family: var(--hand); font-size: 42px; font-weight: 600; color: var(--terra); margin-top: 2px; }
+
+  .list { margin-top: 34px; display:flex; flex-direction: column; gap: 24px; }
+  .item { display:flex; align-items:center; gap: 22px; font-size: 31px; color: var(--ink); }
+  .box { width: 34px; height: 34px; border: 3px solid var(--ink-soft); border-radius: 8px; flex: none; position: relative; }
+  .item.done .box { background: var(--sage); border-color: var(--sage); }
+  .item.done .box::after { content:"✓"; position:absolute; inset:-4px 0 0 0; color:#fff; font-size:30px; text-align:center; font-weight:700; }
+  .item.done .txt { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--terra); }
+  .item .tag { font-family: var(--hand); font-size: 30px; color: var(--rose); margin-left: auto; }
+
+  .mood { margin-top: 38px; display:flex; align-items:center; gap: 18px; }
+  .mood .lbl { font-family: var(--hand); font-size: 36px; color: var(--blue); margin-right: 8px; }
+  .dot { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--terra); }
+  .dot.fill { background: var(--terra); }
+
+  .note { margin-top: auto; border: 2.5px dashed var(--blue); border-radius: 14px; padding: 26px 30px;
+    background: color-mix(in srgb, var(--blue) 8%, transparent); position: relative; }
+  .note .pin { position:absolute; top:-16px; left: 40px; font-family: var(--hand); font-size: 28px;
+    background: var(--rose); color:#fff; padding: 4px 16px; border-radius: 20px; transform: rotate(-3deg); }
+  .note p { font-family: var(--display); font-size: 30px; line-height: 1.5; color: var(--ink); font-weight: 600; }
+
+  .foot { margin-top: 24px; display:flex; justify-content: space-between; align-items:center; }
+  .foot .brand { font-family: var(--hand); font-size: 34px; color: var(--terra); }
+  .foot .doodle { font-size: 26px; color: var(--sage); letter-spacing: 8px; }
+</style>
+</head>
+<!-- pick a theme: <body>  /  <body class="theme-cute">  /  theme-grid  /  theme-kraft -->
+<body class="theme-grid">
+  <div class="card">
+    <span class="washi t1"></span>
+    <span class="washi t2"></span>
+    <span class="washi t3"></span>
+    <div class="sheet">
+
+      <div class="head">
+        <div>
+          <div class="d-big">Today</div>      <!-- 日期/英文大字 -->
+          <div class="d-sub">2026 · 手帐</div>
+        </div>
+        <div class="weather">☀️ 晴<small>记录此刻</small></div>
+      </div>
+
+      <div class="title">
+        <span class="stamp">TODAY'S NOTE</span>
+        <h1>今日手帐</h1>                       <!-- 中文大标题 -->
+        <div class="en">slow living, little joys ~</div>
+      </div>
+
+      <div class="list">
+        <div class="item done"><span class="box"></span><span class="txt">早起喝一杯温水</span><span class="tag">done ♡</span></div>
+        <div class="item done"><span class="box"></span><span class="txt">读 20 页喜欢的书</span><span class="tag">done ♡</span></div>
+        <div class="item"><span class="box"></span><span class="txt">写今天的三行复盘</span><span class="tag">now ✶</span></div>
+        <div class="item"><span class="box"></span><span class="txt">傍晚散步看日落</span><span class="tag">soon ☼</span></div>
+      </div>
+
+      <div class="mood">
+        <span class="lbl">mood</span>
+        <span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot fill"></span><span class="dot"></span>
+      </div>
+
+      <div class="note">
+        <span class="pin">note ✎</span>
+        <p>把想做的事写下来，就已经完成了一半。<br>慢慢来，比较快。</p>
+      </div>
+
+      <div class="foot">
+        <span class="brand">my little journal</span>
+        <span class="doodle">✦ ✿ ✦</span>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

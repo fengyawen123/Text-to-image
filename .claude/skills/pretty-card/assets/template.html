@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,900&family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ===== DESIGN TOKENS — swap per style (see reference.md) ===== */
+  :root {
+    --bg:        #ece7de;
+    --accent:    #e8682a;
+    --ink:       #2a2520;
+    --ink-soft:  #5c5448;
+    --line:      #cfc6b8;
+    --font-serif: "Noto Serif SC", "Playfair Display", serif;
+    --font-sans:  "Noto Sans SC", sans-serif;
+    --pad: 86px 88px 72px;   /* card padding; widen for minimal */
+  }
+
+  /* ===== SIZE — set to chosen dimensions ===== */
+  html, body { width: 1080px; height: 1350px; }
+  .card      { width: 1080px; height: 1350px; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    padding: var(--pad);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::after {
+    content: "";
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 38%),
+      radial-gradient(circle at 88% 92%, color-mix(in srgb, var(--accent) 4%, transparent), transparent 42%);
+  }
+
+  /* ---------- TOP BAR ---------- */
+  .top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 26px; border-bottom: 2px solid var(--ink); z-index: 2;
+  }
+  .top .no {
+    font-family: "Playfair Display", serif; font-style: italic; font-weight: 500;
+    font-size: 34px; color: var(--accent); letter-spacing: .5px;
+  }
+  .top .course {
+    font-size: 22px; letter-spacing: 6px; font-weight: 500;
+    color: var(--ink-soft); text-transform: uppercase;
+  }
+
+  /* ---------- TITLE ---------- */
+  .title-block { margin-top: 70px; z-index: 2; }
+  .tag {
+    display: inline-block; background: var(--accent); color: #fff;
+    font-size: 21px; font-weight: 700; letter-spacing: 7px;
+    padding: 9px 20px 8px; border-radius: 3px; margin-bottom: 34px;
+  }
+  h1 {
+    font-family: var(--font-serif); font-weight: 900;
+    font-size: 96px; line-height: 1.08; letter-spacing: 1px; color: var(--ink);
+  }
+  h1 .en {
+    font-family: "Playfair Display", serif; font-style: italic;
+    font-weight: 900; color: var(--accent);
+  }
+  .subtitle {
+    margin-top: 30px; font-size: 31px; font-weight: 300; line-height: 1.55;
+    color: var(--ink-soft); max-width: 760px;
+  }
+  .subtitle b { font-weight: 500; color: var(--ink); }
+
+  /* ---------- POINTS ---------- */
+  .points { margin-top: 78px; display: flex; flex-direction: column; z-index: 2; }
+  .point {
+    display: flex; align-items: flex-start; gap: 34px;
+    padding: 40px 0; border-top: 1px solid var(--line);
+  }
+  .point:last-child { border-bottom: 1px solid var(--line); }
+  .point .idx {
+    font-family: "Playfair Display", serif; font-weight: 700;
+    font-size: 58px; line-height: 1; color: var(--accent); min-width: 92px;
+  }
+  .point .body { padding-top: 4px; }
+  .point .pt-title {
+    font-family: var(--font-serif); font-weight: 700; font-size: 39px;
+    color: var(--ink); margin-bottom: 12px; letter-spacing: .5px;
+  }
+  .point .pt-desc {
+    font-size: 26px; font-weight: 300; line-height: 1.5; color: var(--ink-soft);
+  }
+
+  /* ---------- FOOTER ---------- */
+  .footer {
+    margin-top: auto; padding-top: 30px; display: flex;
+    justify-content: space-between; align-items: center;
+    border-top: 2px solid var(--ink); z-index: 2;
+  }
+  .footer .brand {
+    font-family: "Playfair Display", serif; font-weight: 700;
+    font-size: 27px; letter-spacing: 1px; color: var(--ink);
+  }
+  .footer .brand span { color: var(--accent); }
+  .footer .meta {
+    font-size: 21px; font-weight: 400; letter-spacing: 3px; color: var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <!-- TOP: serial No. + section/course tag -->
+    <div class="top">
+      <div class="no">No. 01</div>
+      <div class="course">{{COURSE / SECTION}}</div>
+    </div>
+
+    <!-- TITLE: small tag + big title (+ optional English line) + one-line subtitle -->
+    <div class="title-block">
+      <div class="tag">{{TAG}}</div>
+      <h1>{{TITLE_CN}}<br><span class="en">{{TITLE_EN}}</span></h1>
+      <div class="subtitle">{{SUBTITLE — wrap the key clause in <b>…</b>}}</div>
+    </div>
+
+    <!-- POINTS: 2–4 numbered items (duplicate/remove .point blocks as needed) -->
+    <div class="points">
+      <div class="point">
+        <div class="idx">01</div>
+        <div class="body">
+          <div class="pt-title">{{POINT 1 TITLE}}</div>
+          <div class="pt-desc">{{POINT 1 DESC}}</div>
+        </div>
+      </div>
+      <div class="point">
+        <div class="idx">02</div>
+        <div class="body">
+          <div class="pt-title">{{POINT 2 TITLE}}</div>
+          <div class="pt-desc">{{POINT 2 DESC}}</div>
+        </div>
+      </div>
+      <div class="point">
+        <div class="idx">03</div>
+        <div class="body">
+          <div class="pt-title">{{POINT 3 TITLE}}</div>
+          <div class="pt-desc">{{POINT 3 DESC}}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER: brand + tagline -->
+    <div class="footer">
+      <div class="brand">{{BRAND}}<span>·</span>{{BRAND2}}</div>
+      <div class="meta">{{TAGLINE}}</div>
+    </div>
+  </div>
+</body>
+</html>
