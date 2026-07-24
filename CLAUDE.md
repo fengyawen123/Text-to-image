@@ -98,6 +98,9 @@ python3 -m venv .venv-shot
 ## 8. 常用命令
 
 ```bash
+# 换新电脑 / 首次：一键重建渲染环境（venv + shot-scraper + playwright 1.48 + Chromium）
+bash setup.sh
+
 # 渲染单个 HTML 成卡片（skill 手动用法）
 .venv-shot/bin/shot-scraper xxx.html --width 1080 --height 1350 --retina --wait 2000 -o xxx.png
 
